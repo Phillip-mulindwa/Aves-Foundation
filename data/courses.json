@@ -1,0 +1,109 @@
+[
+    {
+        "id": 1,
+        "title": "Introduction to Aviation Fundamentals",
+        "description": "Learn the basics of aviation including aircraft types, flight principles, and aviation terminology.",
+        "instructor": "Captain John Okafor",
+        "duration_hours": 20,
+        "difficulty": "beginner",
+        "category": "Fundamentals",
+        "skills_covered": [
+            "Aircraft types",
+            "Flight principles",
+            "Aviation terminology",
+            "Basic navigation"
+        ],
+        "price": 0,
+        "available": true
+    },
+    {
+        "id": 2,
+        "title": "Aircraft Systems and Operations",
+        "description": "Comprehensive course on aircraft systems, including engines, hydraulics, electrical systems, and flight controls.",
+        "instructor": "Engineer Mary Adebayo",
+        "duration_hours": 40,
+        "difficulty": "intermediate",
+        "category": "Aircraft Systems",
+        "skills_covered": [
+            "Engine systems",
+            "Hydraulic systems",
+            "Electrical systems",
+            "Flight controls",
+            "Aircraft maintenance basics"
+        ],
+        "price": 150,
+        "available": true
+    },
+    {
+        "id": 3,
+        "title": "Air Traffic Control Basics",
+        "description": "Introduction to air traffic control procedures, communication protocols, and navigation aids.",
+        "instructor": "ATC Specialist David Kariuki",
+        "duration_hours": 30,
+        "difficulty": "beginner",
+        "category": "Air Traffic Control",
+        "skills_covered": [
+            "ATC procedures",
+            "Radio communication",
+            "Navigation aids",
+            "Flight planning"
+        ],
+        "price": 100,
+        "available": true
+    },
+    {
+        "id": 4,
+        "title": "Aviation Safety and Emergency Procedures",
+        "description": "Critical safety protocols, emergency procedures, and risk management in aviation operations.",
+        "instructor": "Safety Officer Amina Hassan",
+        "duration_hours": 25,
+        "difficulty": "intermediate",
+        "category": "Safety",
+        "skills_covered": [
+            "Safety protocols",
+            "Emergency procedures",
+            "Risk management",
+            "Incident reporting"
+        ],
+        "price": 120,
+        "available": true
+    },
+    {
+        "id": 5,
+        "title": "Commercial Pilot License Preparation",
+        "description": "Advanced course preparing students for Commercial Pilot License (CPL) examinations and practical tests.",
+        "instructor": "Captain James Mwangi",
+        "duration_hours": 80,
+        "difficulty": "advanced",
+        "category": "Pilot Training",
+        "skills_covered": [
+            "Flight maneuvers",
+            "Navigation",
+            "Meteorology",
+            "Aircraft performance",
+            "CPL exam preparation"
+        ],
+        "price": 500,
+        "available": true
+    },
+    {
+        "id": 6,
+        "title": "Aviation Maintenance Technician",
+        "description": "Comprehensive training for aircraft maintenance, inspection, and repair procedures.",
+        "instructor": "Senior Technician Peter Okonkwo",
+        "duration_hours": 120,
+        "difficulty": "advanced",
+        "category": "Maintenance",
+        "skills_covered": [
+            "Aircraft inspection",
+            "Maintenance procedures",
+            "Troubleshooting",
+            "Repair techniques",
+            "Regulatory compliance"
+        ],
+        "price": 600,
+        "available": true
+    }
+]
+
+

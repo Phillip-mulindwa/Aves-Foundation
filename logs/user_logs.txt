@@ -1,0 +1,9 @@
+Aves Foundation - User Activity Log
+====================================
+Log file initialized.
+
+[2025-11-18 02:26:37] Guest - Application started
+[2025-11-18 02:28:14] User: admin (ID: 1) - Logged in
+[2025-11-18 02:28:44] User: admin (ID: 1) - Browsed courses
+[2025-11-18 02:30:16] User: admin (ID: 1) - Application closed
+

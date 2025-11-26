@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Aves Foundation{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Empowering Local Aviation Talent in Africa</h1>
+            <p class="hero-subtitle">Access world-class aviation training, courses, and certification opportunities</p>
+            <div class="hero-buttons">
+                {% if not logged_in %}
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-large">Get Started</a>
+                    <a href="{{ url_for('courses') }}" class="btn btn-secondary btn-large">Browse Courses</a>
+                {% else %}
+                    <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-large">Go to Dashboard</a>
+                    <a href="{{ url_for('courses') }}" class="btn btn-secondary btn-large">Browse Courses</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ user_stats.total_users }}</div>
+                <div class="stat-label">Active Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ course_stats.total_courses }}</div>
+                <div class="stat-label">Available Courses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ course_stats.total_enrollments }}</div>
+                <div class="stat-label">Total Enrollments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ cert_stats.total_certifications }}</div>
+                <div class="stat-label">Certification Partners</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title">Why Choose Aves Foundation?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>Comprehensive Courses</h3>
+                <p>From aviation fundamentals to advanced pilot training, we offer courses for every level.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Certification Support</h3>
+                <p>Get matched with the right certifications and track your progress towards professional credentials.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Progress Tracking</h3>
+                <p>Monitor your learning journey with detailed progress tracking and personalized recommendations.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3>African Focus</h3>
+                <p>Designed specifically to empower aviation talent across the African continent.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+{% if not logged_in %}
+<section class="cta-section">
+    <div class="container">
+        <h2>Ready to Start Your Aviation Journey?</h2>
+        <p>Join thousands of learners building their careers in aviation</p>
+        <a href="{{ url_for('register') }}" class="btn btn-primary btn-large">Create Free Account</a>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+

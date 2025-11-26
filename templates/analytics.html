@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - Aves Foundation{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Platform Analytics</h1>
+        <p>Overview of platform statistics and metrics</p>
+    </div>
+
+    <div class="analytics-grid">
+        <div class="analytics-section">
+            <h2>User Statistics</h2>
+            <div class="stat-card">
+                <div class="stat-number">{{ user_stats.total_users }}</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ user_stats.admin_count }}</div>
+                <div class="stat-label">Administrators</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ user_stats.learner_count }}</div>
+                <div class="stat-label">Learners</div>
+            </div>
+        </div>
+
+        <div class="analytics-section">
+            <h2>Course Statistics</h2>
+            <div class="stat-card">
+                <div class="stat-number">{{ course_stats.total_courses }}</div>
+                <div class="stat-label">Total Courses</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ course_stats.total_enrollments }}</div>
+                <div class="stat-label">Total Enrollments</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ course_stats.completed_enrollments }}</div>
+                <div class="stat-label">Completed Courses</div>
+            </div>
+        </div>
+
+        <div class="analytics-section">
+            <h2>Certification Statistics</h2>
+            <div class="stat-card">
+                <div class="stat-number">{{ cert_stats.total_certifications }}</div>
+                <div class="stat-label">Available Certifications</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ cert_stats.total_attempts }}</div>
+                <div class="stat-label">Total Attempts</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ cert_stats.passed_attempts }}</div>
+                <div class="stat-label">Passed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ cert_stats.failed_attempts }}</div>
+                <div class="stat-label">Failed</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

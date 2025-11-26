@@ -1,0 +1,99 @@
+[
+    {
+        "id": 1,
+        "name": "Private Pilot License (PPL)",
+        "partner": "African Aviation Authority",
+        "description": "Certification for private pilot operations in African airspace.",
+        "required_courses": [1, 3],
+        "minimum_match_score": 80,
+        "requirements": [
+            "Complete Introduction to Aviation Fundamentals",
+            "Complete Air Traffic Control Basics",
+            "Minimum 40 hours of flight training",
+            "Pass written examination",
+            "Pass practical flight test"
+        ],
+        "validity_years": 2,
+        "cost": 800,
+        "available": true
+    },
+    {
+        "id": 2,
+        "name": "Commercial Pilot License (CPL)",
+        "partner": "International Civil Aviation Organization (ICAO)",
+        "description": "Professional certification for commercial pilot operations worldwide.",
+        "required_courses": [1, 2, 3, 4, 5],
+        "minimum_match_score": 90,
+        "requirements": [
+            "Complete all fundamental courses",
+            "Complete Commercial Pilot License Preparation",
+            "Minimum 200 hours of flight training",
+            "Pass comprehensive written examination",
+            "Pass advanced practical flight test",
+            "Medical certificate"
+        ],
+        "validity_years": 1,
+        "cost": 2500,
+        "available": true
+    },
+    {
+        "id": 3,
+        "name": "Aircraft Maintenance Engineer (AME) License",
+        "partner": "African Aviation Maintenance Authority",
+        "description": "Certification for aircraft maintenance and repair operations.",
+        "required_courses": [1, 2, 6],
+        "minimum_match_score": 85,
+        "requirements": [
+            "Complete Introduction to Aviation Fundamentals",
+            "Complete Aircraft Systems and Operations",
+            "Complete Aviation Maintenance Technician course",
+            "Minimum 2 years of supervised maintenance experience",
+            "Pass technical examination",
+            "Pass practical assessment"
+        ],
+        "validity_years": 3,
+        "cost": 1200,
+        "available": true
+    },
+    {
+        "id": 4,
+        "name": "Air Traffic Controller License",
+        "partner": "African Air Traffic Control Authority",
+        "description": "Professional certification for air traffic control operations.",
+        "required_courses": [1, 3, 4],
+        "minimum_match_score": 85,
+        "requirements": [
+            "Complete Introduction to Aviation Fundamentals",
+            "Complete Air Traffic Control Basics",
+            "Complete Aviation Safety and Emergency Procedures",
+            "Minimum 6 months of training",
+            "Pass ATC examination",
+            "Pass simulator assessment",
+            "Medical and psychological evaluation"
+        ],
+        "validity_years": 2,
+        "cost": 900,
+        "available": true
+    },
+    {
+        "id": 5,
+        "name": "Aviation Safety Inspector",
+        "partner": "African Civil Aviation Authority",
+        "description": "Certification for aviation safety inspection and compliance roles.",
+        "required_courses": [1, 2, 4],
+        "minimum_match_score": 80,
+        "requirements": [
+            "Complete Introduction to Aviation Fundamentals",
+            "Complete Aircraft Systems and Operations",
+            "Complete Aviation Safety and Emergency Procedures",
+            "Minimum 5 years of aviation experience",
+            "Pass safety inspection examination",
+            "Background check"
+        ],
+        "validity_years": 3,
+        "cost": 1500,
+        "available": true
+    }
+]
+
+

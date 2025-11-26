@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}{{ certification.name }} - Aves Foundation{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="breadcrumb">
+        <a href="{{ url_for('certifications') }}">Certifications</a> / {{ certification.name }}
+    </div>
+
+    <div class="cert-detail">
+        <div class="cert-detail-header">
+            <h1>{{ certification.name }}</h1>
+            <p class="cert-partner">Partner: {{ certification.partner }}</p>
+        </div>
+
+        <div class="cert-detail-content">
+            <div class="cert-main">
+                <h2>Description</h2>
+                <p>{{ certification.description }}</p>
+
+                <h2>Requirements</h2>
+                <ul class="requirements-list">
+                    {% for req in certification.requirements %}
+                    <li>{{ req }}</li>
+                    {% endfor %}
+                </ul>
+
+                <h2>Certification Details</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Cost:</strong> ${{ certification.cost }}
+                    </div>
+                    <div class="info-item">
+                        <strong>Validity:</strong> {{ certification.validity_years }} years
+                    </div>
+                    <div class="info-item">
+                        <strong>Minimum Match Score:</strong> {{ certification.minimum_match_score }}%
+                    </div>
+                </div>
+            </div>
+
+            {% if session.user_id %}
+            <div class="cert-sidebar">
+                <div class="enrollment-box">
+                    <h3>Record Certification Attempt</h3>
+                    <form method="POST" action="{{ url_for('record_cert_attempt', cert_id=certification.id) }}">
+                        <div class="form-group">
+                            <label for="status">Status:</label>
+                            <select id="status" name="status" required>
+                                <option value="pending">Pending</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="passed">Passed</option>
+                                <option value="failed">Failed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="notes">Notes (Optional):</label>
+                            <textarea id="notes" name="notes" rows="3"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Record Attempt</button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+

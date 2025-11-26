@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Certifications - Aves Foundation{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>Certification Partners</h1>
+        <p>Explore professional aviation certifications</p>
+    </div>
+
+    <div class="certifications-grid">
+        {% for cert in certifications %}
+        <div class="cert-card">
+            <div class="cert-header">
+                <h3>{{ cert.name }}</h3>
+                <span class="badge badge-info">{{ cert.partner }}</span>
+            </div>
+            <p class="cert-description">{{ cert.description }}</p>
+            <div class="cert-meta">
+                <div class="meta-item">
+                    <strong>Cost:</strong> ${{ cert.cost }}
+                </div>
+                <div class="meta-item">
+                    <strong>Validity:</strong> {{ cert.validity_years }} years
+                </div>
+            </div>
+            <a href="{{ url_for('certification_detail', cert_id=cert.id) }}" class="btn btn-primary btn-block">View Requirements</a>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if logged_in %}
+    <div class="cta-box">
+        <h2>Find Certifications Matched to Your Profile</h2>
+        <a href="{{ url_for('my_certifications') }}" class="btn btn-primary btn-large">View My Matches</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+

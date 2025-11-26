@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}{{ course.title }} - Aves Foundation{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="breadcrumb">
+        <a href="{{ url_for('courses') }}">Courses</a> / {{ course.title }}
+    </div>
+
+    <div class="course-detail">
+        <div class="course-detail-header">
+            <h1>{{ course.title }}</h1>
+            <div class="course-badges">
+                <span class="badge badge-{{ course.difficulty }}">{{ course.difficulty|upper }}</span>
+                {% if course.price == 0 %}
+                    <span class="badge badge-success">FREE</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="course-detail-content">
+            <div class="course-main">
+                <h2>Description</h2>
+                <p>{{ course.description }}</p>
+
+                <h2>Skills Covered</h2>
+                <ul class="skills-list">
+                    {% for skill in course.skills_covered %}
+                    <li>{{ skill }}</li>
+                    {% endfor %}
+                </ul>
+
+                <h2>Course Information</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <strong>Instructor:</strong> {{ course.instructor }}
+                    </div>
+                    <div class="info-item">
+                        <strong>Duration:</strong> {{ course.duration_hours }} hours
+                    </div>
+                    <div class="info-item">
+                        <strong>Category:</strong> {{ course.category }}
+                    </div>
+                    <div class="info-item">
+                        <strong>Difficulty:</strong> {{ course.difficulty|upper }}
+                    </div>
+                    <div class="info-item">
+                        <strong>Price:</strong> 
+                        {% if course.price == 0 %}
+                            FREE
+                        {% else %}
+                            ${{ course.price }}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-sidebar">
+                {% if session.user_id %}
+                    {% if enrolled %}
+                        <div class="enrollment-box">
+                            <h3>Your Progress</h3>
+                            <div class="progress-bar-large">
+                                <div class="progress-fill" style="width: {{ enrollment.progress }}%"></div>
+                            </div>
+                            <p class="progress-text-large">{{ enrollment.progress }}% Complete</p>
+                            
+                            <form method="POST" action="{{ url_for('update_progress', course_id=course.id) }}" class="progress-form">
+                                <label for="progress">Update Progress:</label>
+                                <input type="range" id="progress" name="progress" min="0" max="100" value="{{ enrollment.progress }}" oninput="this.nextElementSibling.value = this.value">
+                                <output>{{ enrollment.progress }}</output>%
+                                <button type="submit" class="btn btn-primary btn-block">Update Progress</button>
+                            </form>
+                        </div>
+                    {% else %}
+                        <div class="enrollment-box">
+                            <h3>Enroll in This Course</h3>
+                            <form method="POST" action="{{ url_for('enroll_course', course_id=course.id) }}">
+                                <button type="submit" class="btn btn-primary btn-block">Enroll Now</button>
+                            </form>
+                        </div>
+                    {% endif %}
+                {% else %}
+                    <div class="enrollment-box">
+                        <h3>Enroll in This Course</h3>
+                        <p>Please <a href="{{ url_for('login') }}">login</a> to enroll in this course.</p>
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-block">Login</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
