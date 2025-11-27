@@ -1,3 +1,85 @@
+
+@keyframes heroPlane {
+  0% {
+    transform: translateX(-50%) translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateX(50px) translateY(-40px) rotate(5deg);
+  }
+  100% {
+    transform: translateX(-50%) translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes fundamentalsFloat {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  50% { transform: scale(1.05) rotate(2deg); }
+}
+
+@keyframes aircraftSpin {
+  0% { transform: rotate(0deg) translateY(0); }
+  100% { transform: rotate(360deg) translateY(5px); }
+}
+
+@keyframes radarPulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes safetyAlert {
+  0%, 100% { 
+    transform: scale(1); 
+    filter: drop-shadow(0 0 0px rgb(59,130,246));
+  }
+  50% { 
+    transform: scale(1.1); 
+    filter: drop-shadow(0 0 15px rgb(59,130,246));
+  }
+}
+
+@keyframes pilotAscend {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-20px) translateX(10px); }
+}
+
+@keyframes maintenanceRock {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+/* Hero Image Background Styles */
+.hero-background {
+  background-attachment: fixed;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Course Category Animations */
+.category-fundamentals {
+  animation: fundamentalsFloat 4s ease-in-out infinite;
+}
+
+.category-aircraft {
+  animation: aircraftSpin 6s linear infinite;
+}
+
+.category-atc {
+  animation: radarPulse 5s ease-in-out infinite;
+}
+
+.category-safety {
+  animation: safetyAlert 2.5s ease-in-out infinite;
+}
+
+.category-pilot {
+  animation: pilotAscend 5s ease-in-out infinite;
+}
+
+.category-maintenance {
+  animation: maintenanceRock 4s ease-in-out infinite;
+}
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

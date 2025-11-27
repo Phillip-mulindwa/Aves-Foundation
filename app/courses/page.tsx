@@ -1,3 +1,48 @@
+import { 
+  BookOpen, Clock, Users, Filter,
+  Zap, Wind, Radio, AlertTriangle, Compass, Wrench
+} from 'lucide-react';
+  const getCategoryIcon = (category: string) => {
+    const icons: Record<string, any> = {
+      'Fundamentals': Zap,
+      'Aircraft Systems': Wind,
+      'Air Traffic Control': Radio,
+      'Safety': AlertTriangle,
+      'Pilot Training': Compass,
+      'Maintenance': Wrench,
+    };
+    return icons[category] || BookOpen;
+  };
+
+  const getCategoryAnimation = (category: string) => {
+    const animations: Record<string, any> = {
+      'Fundamentals': {
+        animate: { scale: [1, 1.05, 1], rotate: [0, 2, 0] },
+        transition: { duration: 4, repeat: Infinity },
+      },
+      'Aircraft Systems': {
+        animate: { rotate: [0, 360], y: [0, 5, 0] },
+        transition: { duration: 6, repeat: Infinity },
+      },
+      'Air Traffic Control': {
+        animate: { opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] },
+        transition: { duration: 5, repeat: Infinity },
+      },
+      'Safety': {
+        animate: { scale: [1, 1.1, 1], filter: ['drop-shadow(0 0 0px rgb(59,130,246))', 'drop-shadow(0 0 15px rgb(59,130,246))', 'drop-shadow(0 0 0px rgb(59,130,246))'] },
+        transition: { duration: 2.5, repeat: Infinity },
+      },
+      'Pilot Training': {
+        animate: { y: [0, -20, 0], x: [0, 10, 0] },
+        transition: { duration: 5, repeat: Infinity, ease: 'easeInOut' },
+      },
+      'Maintenance': {
+        animate: { rotate: [0, -5, 5, -5, 0] },
+        transition: { duration: 4, repeat: Infinity },
+      },
+    };
+    return animations[category] || { animate: {}, transition: {} };
+  };
 'use client';
 
 import { useEffect, useState, useMemo } from 'react';
@@ -104,14 +149,23 @@ export default function CoursesPage() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: (index % 6) * 0.05 }}
+                  whileHover={{ y: -8 }}
                   className="glass-effect rounded-xl overflow-hidden hover:bg-white/10 transition-all group gpu-accelerated"
                 >
                   <div className="h-48 bg-gradient-to-br from-aviation-orange/20 to-aviation-orange/5 relative overflow-hidden">
                     {course.imageUrl ? (
                       <img src={course.imageUrl} alt={course.title} className="w-full h-full object-cover" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center">
-                        <BookOpen className="w-16 h-16 text-aviation-orange/50" />
+                      <div className="w-full h-full flex items-center justify-center relative">
+                        <motion.div
+                          {...getCategoryAnimation(course.category)}
+                        >
+                          {(() => {
+                            const IconComponent = getCategoryIcon(course.category);
+                            return <IconComponent className="w-20 h-20 text-aviation-orange/70" />;
+                          })()}
+                        </motion.div>
+                        <div className="absolute inset-0 bg-gradient-to-t from-aviation-orange/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                       </div>
                     )}
                     <div className="absolute top-4 right-4">

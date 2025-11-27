@@ -13,34 +13,45 @@ export default function Home() {
       
       {/* Hero Section */}
       <section className="relative pt-24 pb-32 overflow-hidden">
-        {/* Background Image with Overlay */}
-        <div className="absolute inset-0 -z-10">
-          <div
-            className="absolute inset-0 bg-cover bg-center opacity-20"
-            style={{
-              backgroundImage: `linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:rgb(255,140,0);stop-opacity:0.1" /><stop offset="100%" style="stop-color:rgb(255,140,0);stop-opacity:0.05" /></linearGradient></linearGradient></defs><rect width="1200" height="600" fill="url(#grad)"/></svg>')`,
-            }}
-          />
-        </div>
+        {/* Hero Image Background */}
+          <div className="absolute inset-0 -z-10">
+            {/* Image Container */}
+            <div
+              className="absolute inset-0 bg-cover bg-center opacity-60 hero-background"
+              style={{
+                backgroundImage: `url('/hero-aviation.svg')`,
+              }}
+            />
+            {/* Dark Gradient Overlay for Text Readability */}
+            <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black/70" />
+            {/* Accent Gradient */}
+            <div className="absolute inset-0 bg-gradient-to-r from-aviation-orange/20 to-transparent opacity-40" />
+          </div>
 
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden -z-5">
+        {/* Floating Plane Animation */}
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <motion.div
-            className="absolute top-20 left-10 w-72 h-72 bg-aviation-orange/10 rounded-full blur-3xl"
+            className="absolute top-1/2 left-1/4 opacity-10"
             animate={{
-              x: [0, 100, 0],
-              y: [0, 50, 0],
+              x: [0, 200, 0],
+              y: [0, -60, 0],
+              rotate: [0, 5, 0],
             }}
-            transition={{ duration: 20, repeat: Infinity }}
-          />
+            transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <Plane className="w-32 h-32 text-aviation-orange" />
+          </motion.div>
           <motion.div
-            className="absolute bottom-20 right-10 w-96 h-96 bg-aviation-orange/5 rounded-full blur-3xl"
+            className="absolute top-1/3 right-1/4 opacity-5"
             animate={{
-              x: [0, -100, 0],
-              y: [0, -50, 0],
+              x: [0, -150, 0],
+              y: [0, 80, 0],
+              rotate: [0, -5, 0],
             }}
-            transition={{ duration: 25, repeat: Infinity }}
-          />
+            transition={{ duration: 20, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+          >
+            <Plane className="w-40 h-40 text-white" />
+          </motion.div>
         </div>
 
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
