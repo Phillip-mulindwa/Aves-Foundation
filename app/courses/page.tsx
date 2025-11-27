@@ -30,29 +30,31 @@ const getCategoryIcon = (category: string) => {
 };
 
 const getCategoryAnimation = (category: string) => {
+	// animations are applied only to the fallback icon (not to real course images)
 	const animations: Record<string, any> = {
 		Fundamentals: {
-			animate: { scale: [1, 1.05, 1], rotate: [0, 2, 0] },
+			animate: { scale: [1, 1.04, 1] },
 			transition: { duration: 4, repeat: Infinity },
 		},
 		'Aircraft Systems': {
-			animate: { rotate: [0, 360], y: [0, 5, 0] },
-			transition: { duration: 6, repeat: Infinity },
+			// subtle vertical movement for system icon (no continuous rotation)
+			animate: { y: [0, 6, 0] },
+			transition: { duration: 6, repeat: Infinity, ease: 'easeInOut' },
 		},
 		'Air Traffic Control': {
-			animate: { opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] },
+			animate: { opacity: [0.35, 1, 0.35], scale: [0.9, 1.08, 0.9] },
 			transition: { duration: 5, repeat: Infinity },
 		},
 		Safety: {
-			animate: { scale: [1, 1.1, 1] },
+			animate: { scale: [1, 1.08, 1] },
 			transition: { duration: 2.5, repeat: Infinity },
 		},
 		'Pilot Training': {
-			animate: { y: [0, -20, 0], x: [0, 10, 0] },
+			animate: { y: [0, -14, 0] },
 			transition: { duration: 5, repeat: Infinity, ease: 'easeInOut' },
 		},
 		Maintenance: {
-			animate: { rotate: [0, -5, 5, -5, 0] },
+			animate: { rotate: [0, -3, 3, -3, 0] },
 			transition: { duration: 4, repeat: Infinity },
 		},
 	};
@@ -187,9 +189,19 @@ export default function CoursesPage() {
 										<div className={`h-48 bg-gradient-to-br from-aviation-orange/20 to-aviation-orange/5 relative overflow-hidden ${catClass}`}>
 											{course.imageUrl ? (
 												// eslint-disable-next-line @next/next/no-img-element
-												<img src={course.imageUrl} alt={course.title} className="w-full h-full object-cover" />
+												<img
+													src={course.imageUrl}
+													alt={course.title}
+													className="w-full h-full object-cover"
+													onError={(e: any) => {
+														// hide broken image by replacing with empty src and let fallback show via dataset
+														e.currentTarget.style.display = 'none';
+														const parent = e.currentTarget.parentElement as HTMLElement | null;
+														if (parent) parent.dataset.imageError = 'true';
+													}}
+												/>
 											) : (
-												<div className="w-full h-full flex items-center justify-center relative">
+												<div className="w-full h-full flex items-center justify-center relative" data-image-error="true">
 													<motion.div {...getCategoryAnimation(course.category || 'Fundamentals')}>
 														{(() => {
 															const IconComponent = getCategoryIcon(course.category || 'Fundamentals');
