@@ -21,8 +21,29 @@ export async function GET(request: NextRequest) {
     const category = searchParams.get('category');
     const difficulty = searchParams.get('difficulty');
     
-    let courses = loadCoursesData();
-    
+    let raw = loadCoursesData();
+
+    // normalize shape to what the frontend expects
+    let courses = raw.map((c: any) => ({
+      _id: String(c.id),
+      id: c.id,
+      title: c.title,
+      description: c.description,
+      instructor: c.instructor || c.instructorName || 'TBA',
+      durationHours: c.duration_hours || c.durationHours || 0,
+      difficulty: c.difficulty || 'beginner',
+      category: c.category || 'General',
+      skillsCovered: c.skills_covered || c.skillsCovered || [],
+      price: typeof c.price === 'string' ? parseFloat(c.price.replace(/[^0-9.-]+/g, '')) : (c.price || 0),
+      available: c.available !== false,
+      enrolledCount: c.enrolled_count || c.enrolledCount || 0,
+      lessons: c.lessons || [],
+      imageUrl: c.imageUrl || c.image || '',
+      institution: c.institution || 'Aves Foundation',
+      institutionUrl: c.institution_url || c.institutionUrl || '#',
+      enrollmentLink: c.enrollment_link || c.enrollmentLink || '#',
+    }));
+
     if (category) {
       courses = courses.filter((course: any) => course.category === category);
     }

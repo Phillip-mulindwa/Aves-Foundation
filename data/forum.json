@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "author": "Aviation Mentor",
+    "title": "Welcome to the Community",
+    "content": "This forum is a place to share resources, ask questions, and support learners. Check the 'Scholarships' tag for opportunities.",
+    "tags": ["announcement"],
+    "created_at": "2025-11-27T00:00:00Z"
+  },
+  {
+    "id": 2,
+    "author": "Scholarships Team",
+    "title": "Available Scholarships — Round 1",
+    "content": "We compiled a list of aviation scholarships and funding opportunities across Africa. Visit official partner sites for eligibility and apply before deadlines.",
+    "tags": ["scholarship"],
+    "created_at": "2025-11-20T00:00:00Z"
+  },
+  {
+    "id": 3,
+    "author": "Student123",
+    "title": "Looking for study partners",
+    "content": "Anyone here preparing for the PPL exams? Would love a study group.",
+    "tags": ["study-group"],
+    "created_at": "2025-11-25T00:00:00Z"
+  }
+]

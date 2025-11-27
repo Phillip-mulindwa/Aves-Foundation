@@ -14,7 +14,17 @@
             "Basic navigation"
         ],
         "price": 0,
-        "available": true
+        "available": true,
+        "enrolled_count": 0,
+        "imageUrl": "/images/courses/intro-aviation.jpg",
+        "institution": "African Civil Aviation Commission",
+        "institution_url": "https://www.afcac.org",
+        "enrollment_link": "https://www.icao.int/training/pages/default.aspx",
+        "lessons": [
+            { "title": "Welcome & Course Overview", "duration": 10 },
+            { "title": "History of Aviation", "duration": 20 },
+            { "title": "Basic Flight Principles", "duration": 60 }
+        ]
     },
     {
         "id": 2,
@@ -32,7 +42,16 @@
             "Aircraft maintenance basics"
         ],
         "price": 150,
-        "available": true
+        "available": true,
+        "enrolled_count": 0,
+        "imageUrl": "/images/courses/aircraft-systems.jpg",
+        "institution": "Nigerian Civil Aviation Authority",
+        "institution_url": "https://www.faan.gov.ng",
+        "enrollment_link": "https://www.faan.gov.ng/index.php/training",
+        "lessons": [
+            { "title": "Engine Systems", "duration": 60 },
+            { "title": "Hydraulic Systems", "duration": 45 }
+        ]
     },
     {
         "id": 3,
@@ -49,7 +68,16 @@
             "Flight planning"
         ],
         "price": 100,
-        "available": true
+        "available": true,
+        "enrolled_count": 0,
+        "imageUrl": "/images/courses/atc-basics.jpg",
+        "institution": "Kenya Civil Aviation Authority",
+        "institution_url": "https://www.kcaa.or.ke",
+        "enrollment_link": "https://www.kcaa.or.ke/training",
+        "lessons": [
+            { "title": "ATC Procedures", "duration": 50 },
+            { "title": "Radio Communication", "duration": 40 }
+        ]
     },
     {
         "id": 4,
@@ -66,7 +94,16 @@
             "Incident reporting"
         ],
         "price": 120,
-        "available": true
+        "available": true,
+        "enrolled_count": 0,
+        "imageUrl": "/images/courses/safety-emergency.jpg",
+        "institution": "South African Civil Aviation Authority",
+        "institution_url": "https://www.caa.co.za",
+        "enrollment_link": "https://www.caa.co.za/pages/training-and-development",
+        "lessons": [
+            { "title": "Safety Protocols", "duration": 45 },
+            { "title": "Emergency Procedures", "duration": 60 }
+        ]
     },
     {
         "id": 5,
@@ -84,7 +121,16 @@
             "CPL exam preparation"
         ],
         "price": 500,
-        "available": true
+        "available": true,
+        "enrolled_count": 0,
+        "imageUrl": "/images/courses/cpl-prep.jpg",
+        "institution": "Nairobi Aviation College",
+        "institution_url": "https://nairobiaviation.edu",
+        "enrollment_link": "https://nairobiaviation.edu/commercial-pilot-license",
+        "lessons": [
+            { "title": "Advanced Flight Maneuvers", "duration": 120 },
+            { "title": "CPL Exam Prep", "duration": 90 }
+        ]
     },
     {
         "id": 6,
@@ -102,7 +148,16 @@
             "Regulatory compliance"
         ],
         "price": 600,
-        "available": true
+        "available": true,
+        "enrolled_count": 0,
+        "imageUrl": "/images/courses/maintenance.jpg",
+        "institution": "Lagos Technical Institute of Aviation",
+        "institution_url": "https://www.lti-aviation.edu.ng",
+        "enrollment_link": "https://www.lti-aviation.edu.ng/aircraft-maintenance-engineering",
+        "lessons": [
+            { "title": "Inspection Basics", "duration": 80 },
+            { "title": "Troubleshooting", "duration": 90 }
+        ]
     }
 ]
 

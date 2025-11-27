@@ -60,8 +60,24 @@ export async function POST(request: NextRequest) {
     users.push(newUser);
     saveUsersData(users);
 
-    const token = generateToken(newUser.id, newUser.role);
-    const response = NextResponse.json({ user: { ...newUser, password: undefined }, token });
+    const token = generateToken(String(newUser.id), newUser.role);
+    const safeUser = {
+      _id: String(newUser.id),
+      username: newUser.username,
+      email: newUser.email,
+      fullName: newUser.full_name,
+      role: newUser.role,
+      phone: newUser.phone,
+      country: newUser.country,
+      enrolledCourses: (newUser.enrolled_courses || []).map((x: any) => String(x)),
+      completedCourses: [],
+      certifications: [],
+      bookmarks: [],
+      createdAt: newUser.created_at,
+      updatedAt: newUser.last_login,
+    };
+
+    const response = NextResponse.json({ user: safeUser, token });
     response.cookies.set('token', token, { httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax' });
     return response;
   } catch (error: any) {

@@ -16,11 +16,18 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: 'Inter', sans-serif;
   background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
   color: var(--aviation-white);
   min-height: 100vh;
+  /* Enable GPU acceleration */
+  transform: translateZ(0);
+  will-change: auto;
 }
 
 @layer utilities {
@@ -44,6 +51,17 @@ body {
     -webkit-text-fill-color: transparent;
     background-clip: text;
   }
+
+  /* Performance optimizations */
+  .will-animate {
+    will-change: transform, opacity;
+  }
+
+  .gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+  }
 }
 
 /* Custom scrollbar */
@@ -64,7 +82,7 @@ body {
   background: #E55A2B;
 }
 
-/* Animations */
+/* Animations - optimized for performance */
 @keyframes float {
   0%, 100% {
     transform: translateY(0px);
@@ -96,14 +114,27 @@ body {
 
 .animate-float {
   animation: float 6s ease-in-out infinite;
+  will-change: transform;
 }
 
 .animate-radar {
   animation: radar 2s ease-in-out infinite;
+  will-change: transform, opacity;
 }
 
 .animate-cloud {
   animation: cloud 20s linear infinite;
+  will-change: transform;
+}
+
+/* Reduce motion for accessibility and performance */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 

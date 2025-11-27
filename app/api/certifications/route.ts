@@ -16,9 +16,24 @@ function loadCertificationsData() {
 
 export async function GET(request: NextRequest) {
   try {
-    const certifications = loadCertificationsData();
-    const active = certifications.filter((cert: any) => cert.available);
-    return NextResponse.json(active);
+    const raw = loadCertificationsData();
+    const certifications = raw
+      .filter((c: any) => c.available !== false)
+      .map((c: any) => ({
+        _id: String(c.id),
+        id: c.id,
+        name: c.name,
+        partner: c.partner,
+        description: c.description,
+        requiredCourses: (c.required_courses || []).map((x: any) => String(x)),
+        minimumScore: c.minimum_match_score || c.minimumScore || 0,
+        requirements: c.requirements || [],
+        validityYears: c.validity_years || c.validityYears || 0,
+        cost: typeof c.cost === 'string' ? parseFloat(c.cost.replace(/[^0-9.-]+/g, '')) : (c.cost || 0),
+        available: c.available !== false,
+      }));
+
+    return NextResponse.json(certifications);
   } catch (error: any) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }

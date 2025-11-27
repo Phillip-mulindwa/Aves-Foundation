@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import { Plane, BookOpen, Award, Briefcase, Users, TrendingUp, ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 
 export default function Home() {
   return (
@@ -12,8 +13,18 @@ export default function Home() {
       
       {/* Hero Section */}
       <section className="relative pt-24 pb-32 overflow-hidden">
+        {/* Background Image with Overlay */}
+        <div className="absolute inset-0 -z-10">
+          <div
+            className="absolute inset-0 bg-cover bg-center opacity-20"
+            style={{
+              backgroundImage: `linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.5) 100%), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:rgb(255,140,0);stop-opacity:0.1" /><stop offset="100%" style="stop-color:rgb(255,140,0);stop-opacity:0.05" /></linearGradient></linearGradient></defs><rect width="1200" height="600" fill="url(#grad)"/></svg>')`,
+            }}
+          />
+        </div>
+
         {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden -z-5">
           <motion.div
             className="absolute top-20 left-10 w-72 h-72 bg-aviation-orange/10 rounded-full blur-3xl"
             animate={{

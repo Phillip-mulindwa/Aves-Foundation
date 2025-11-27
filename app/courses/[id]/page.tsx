@@ -6,7 +6,7 @@ import Navbar from '@/components/Navbar';
 import { motion } from 'framer-motion';
 import { Course } from '@/types';
 import { useAuth } from '@/context/AuthContext';
-import { BookOpen, Clock, Users, CheckCircle } from 'lucide-react';
+import { BookOpen, Clock, Users, CheckCircle, ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export default function CourseDetailPage() {
@@ -170,7 +170,7 @@ export default function CourseDetailPage() {
               >
                 <div className="mb-6">
                   <div className="text-3xl font-bold text-white mb-2">
-                    {course.price === 0 ? 'FREE' : `$${course.price}`}
+                    {course.price === 0 ? 'FREE' : formatPrice(course.price)}
                   </div>
                   <div className="text-gray-400">One-time payment</div>
                 </div>
@@ -199,8 +199,21 @@ export default function CourseDetailPage() {
 
                 <div className="mt-6 pt-6 border-t border-white/10">
                   <div className="text-sm text-gray-400 mb-2">Instructor</div>
-                  <div className="text-white font-semibold">{course.instructor}</div>
+                  <div className="text-white font-semibold mb-4">{course.instructor}</div>
                 </div>
+
+                {course.enrollmentLink && course.enrollmentLink !== '#' && (
+                  <div className="mt-4">
+                    <a
+                      href={course.enrollmentLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="block w-full text-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm"
+                    >
+                      Visit Institution
+                    </a>
+                  </div>
+                )}
               </motion.div>
             </div>
           </div>
@@ -208,6 +221,14 @@ export default function CourseDetailPage() {
       </div>
     </div>
   );
+}
+
+// small helper to ensure price formatting (one $ and two decimals for paid courses)
+function formatPrice(p: any) {
+  if (p === 0 || p === '0' || p === null || p === undefined) return 'FREE';
+  const num = typeof p === 'string' ? parseFloat(p.replace(/[^0-9.-]+/g, '')) : Number(p || 0);
+  if (Number.isNaN(num)) return 'FREE';
+  return `$${num.toFixed(2).replace(/\.00$/, '')}`;
 }
 
 
