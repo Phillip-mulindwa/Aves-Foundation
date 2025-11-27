@@ -48,6 +48,14 @@ __pycache__/
 *$py.class
 *.so
 .Python
+app.py
+main.py
+requirements.txt
+modules/
+templates/
+utils/
+logs/
+static/
 venv/
 env/
 ENV/
