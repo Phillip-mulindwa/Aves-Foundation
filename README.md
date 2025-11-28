@@ -86,43 +86,7 @@ npm run start
 
 ---
 
-## Project Structure
-
-```
-app/
-├── api/                 # API routes (authentication, courses, etc.)
-├── courses/             # Course pages
-├── dashboard/           # User dashboard
-├── login/               # Login page
-├── register/            # Registration page
-└── page.tsx             # Home page
-
-components/
-├── Navbar.tsx           # Navigation bar
-
-data/
-├── courses.json         # Course data
-├── certifications.json  # Certification data
-├── users.json           # User accounts
-└── forum.json           # Community forum posts
-
-lib/
-├── auth.ts              # Authentication utilities
-├── mongodb.ts           # Database helpers
-└── middleware.ts        # Middleware functions
-
-public/
-├── images/              # Images and logos
-├── google-logo.svg      # Google OAuth logo
-└── hero-aviation.svg    # Hero image fallback
-
-types/
-└── index.ts             # TypeScript type definitions
-```
-
----
-
-## Features
+## features
 
 ✅ **User Authentication**
 - Local email/password registration and login
