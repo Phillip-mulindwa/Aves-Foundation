@@ -30,6 +30,9 @@ export interface Course {
   skillsCovered: string[];
   price: number;
   imageUrl: string;
+  institution?: string;
+  institutionUrl?: string;
+  enrollmentLink?: string;
   lessons: string[];
   enrolledCount: number;
   rating: number;

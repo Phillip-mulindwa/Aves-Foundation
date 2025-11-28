@@ -1,8 +1,16 @@
 import { getDatabase } from '../mongodb';
 import { ObjectId } from 'mongodb';
-import { 
-  User, Course, Lesson, Progress, Certification, 
-  Partner, JobListing, Discussion, Notification, Quiz 
+import type {
+  User,
+  Course,
+  Lesson,
+  Progress,
+  Certification,
+  Partner,
+  JobListing,
+  Discussion,
+  Notification,
+  Quiz,
 } from '@/types';
 
 function toObjectId(id: string | ObjectId): ObjectId {
@@ -99,7 +107,7 @@ export const Lessons = {
   },
 };
 
-export const Progress = {
+export const ProgressModel = {
   async findOne(query: any): Promise<Progress | null> {
     const db = await getDatabase();
     return db.collection<Progress>('progress').findOne(query);

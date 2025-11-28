@@ -57,27 +57,34 @@
 }
 
 /* Course Category Animations */
-.category-fundamentals {
+.category-fundamentals[data-image-error="true"],
+.category-fundamentals[data-image-error="true"] * {
+  /* Only animate when the image failed to load (fallback icon visible) */
   animation: fundamentalsFloat 4s ease-in-out infinite;
 }
 
-.category-aircraft {
+.category-aircraft[data-image-error="true"],
+.category-aircraft[data-image-error="true"] * {
   animation: aircraftSpin 6s linear infinite;
 }
 
-.category-atc {
+.category-atc[data-image-error="true"],
+.category-atc[data-image-error="true"] * {
   animation: radarPulse 5s ease-in-out infinite;
 }
 
-.category-safety {
+.category-safety[data-image-error="true"],
+.category-safety[data-image-error="true"] * {
   animation: safetyAlert 2.5s ease-in-out infinite;
 }
 
-.category-pilot {
+.category-pilot[data-image-error="true"],
+.category-pilot[data-image-error="true"] * {
   animation: pilotAscend 5s ease-in-out infinite;
 }
 
-.category-maintenance {
+.category-maintenance[data-image-error="true"],
+.category-maintenance[data-image-error="true"] * {
   animation: maintenanceRock 4s ease-in-out infinite;
 }
 @tailwind base;

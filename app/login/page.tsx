@@ -100,12 +100,11 @@ export default function LoginPage() {
                     const url = `https://accounts.google.com/o/oauth2/v2/auth?response_type=code&client_id=${clientId}&redirect_uri=${encodeURIComponent(redirect)}&scope=${scope}&access_type=offline&prompt=consent`;
                     window.location.href = url;
                   }}
-                  className="px-4 py-2 rounded-lg bg-white/6 text-white hover:bg-white/10 transition"
+                  className="px-4 py-2 rounded-lg bg-white/6 text-white hover:bg-white/10 transition flex items-center"
+                  aria-label="Sign in with Google"
                 >
-                  <svg className="inline-block mr-2" width="18" height="18" viewBox="0 0 48 48">
-                    <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 8.9 3.2l6.6-6.6C35.2 2.9 29.9 1 24 1 14.9 1 7.4 6.4 3.6 14.1l7.9 6.1C12.9 16 18 9.5 24 9.5z"/>
-                  </svg>
-                  Google
+                  <img src="/google-logo.svg" alt="Google" className="w-5 h-5 inline-block mr-2" />
+                  <span>Continue with Google</span>
                 </button>
               </div>
             </div>
